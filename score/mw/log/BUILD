@@ -585,7 +585,10 @@ unit(
 assumed_system_requirements(
     name = "mw_log_assumed_system_requirements",
     srcs = ["docs/requirements/assumed_system_requirements.trlc"],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     visibility = ["//visibility:public"],
 )
 
@@ -599,7 +602,10 @@ rst_to_trlc(
 feature_requirements(
     name = "mw_log_feature_requirements",
     srcs = [":mw_log_feature_trlc"],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     deps = [":mw_log_assumed_system_requirements"],
 )
 
@@ -613,7 +619,10 @@ rst_to_trlc(
 component_requirements(
     name = "mw_log_frontend_requirements",
     srcs = [":mw_log_frontend_requirements_trlc"],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     deps = [":mw_log_feature_requirements"],
 )
 
@@ -630,7 +639,10 @@ component(
         ":mw_log_frontend_requirements",
         ":mw_log_feature_requirements",
     ],
-    target_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     visibility = ["//visibility:public"],
 )
 
